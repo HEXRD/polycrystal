@@ -31,7 +31,7 @@ class SlipCrystal:
         self.model = model
 
         self._schmid_td = SymmDevSystem(
-            np.hstack([g.schmid for g in self.groups])
+            np.vstack([g.schmid for g in self.groups])
         )
 
     @property

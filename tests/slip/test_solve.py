@@ -57,7 +57,15 @@ def test_statedata_basic(tmp_path):
     s24 = StateData.constant_state_af(3, 1.4, 24)
     assert s24.shape == (3, 24)
     assert s24[0, 0] == 1.4
-    assert s24[0, 12] == 0.0
+    assert s24[0, 12] == 1.4
+
+    s24_tup = StateData.constant_state_af(3, (1.4, 0.2), 24)
+    assert s24_tup.shape == (3, 24)
+    assert np.all(s24_tup[:, :12] == 1.4)
+    assert np.all(s24_tup[:, 12:] == 0.2)
+
+    with pytest.raises(RuntimeError):
+        StateData.constant_state_af(3, (1.4, 0.0), 15)
 
     defg = StateData.constant_defgrad(8)
     assert defg.shape == (8, 3, 3)
